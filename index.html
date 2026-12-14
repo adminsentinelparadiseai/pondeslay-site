@@ -231,6 +231,7 @@ footer{background:#fbefe9}
 .name-note{margin-top:22px!important}
 .promo-bar{background:#c2185b;color:#fff;text-align:center;font-size:15px;padding:10px 16px;line-height:1.4}.promo-bar b{letter-spacing:.04em}.promo-bar a{color:#fff;font-weight:600}
 .promo-ok{color:#9be7b0;font-size:14px;margin-top:6px;display:block}
+.addon{display:flex;gap:12px;align-items:flex-start;background:#4a1838;border:1px solid #6e2a52;border-radius:10px;padding:14px 16px;cursor:pointer}.addon input{width:20px;height:20px;margin:2px 0 0;padding:0;flex:none;accent-color:#c2185b}.addon b{display:block;font-weight:600;font-size:17px;text-transform:none;letter-spacing:0;color:#f3e9ea}.addon small{display:block;opacity:.8;font-size:15px;margin-top:4px;text-transform:none;letter-spacing:0;line-height:1.45}[hidden]{display:none!important}.addon a{color:#f4b8a0}
 </style>
 
 <div class="promo-bar" role="note">Holiday special: <b>15% off</b> any style with code <b>JINGLE BELLS</b> through Dec 31. <a href="#book">Book now</a></div>
@@ -648,6 +649,9 @@ footer{background:#fbefe9}
           <input id="promo" type="text" autocomplete="off" placeholder="Have a code? Enter it here">
           <span class="err" id="promoErr"></span><span class="promo-ok" id="promoOk"></span>
         </div>
+        <div class="field full">
+          <label class="addon" for="soul"><input id="soul" type="checkbox"><span><b>Add a private Soul Seer session</b><small>A one-on-one soul reset with Marz, booked right alongside your appointment. <a href="https://marztrip.com/soulseer/" target="_blank" rel="noopener">Learn more</a></small></span></label>
+        </div>
         <div class="field full"><button class="btn btn-primary" type="submit">Request this booking</button></div>
         <div class="field full" id="okBox" hidden><div class="ok" id="okMsg"></div></div>
       </form>
@@ -712,7 +716,7 @@ footer{background:#fbefe9}
     if(!ok){$('okBox').hidden=true;return;}
     const det=$('service').options[$('service').selectedIndex].text+', '+$('len').options[$('len').selectedIndex].text.replace(/ \(.*\)/,'').toLowerCase();
     $('okMsg').textContent='Request ready: '+det+'. Your messages app is opening so you can text it to 562-225-9516.';
-    const body='Hi Pon de Slay! Booking request: '+det+'. Preferred date: '+$('date').value+'. Name: '+$('name').value.trim()+'. '+($('notes').value.trim()?'Details: '+$('notes').value.trim():'')+(promoOk()?' Promo code: JINGLE BELLS (15% off).':'');
+    const body='Hi Pon de Slay! Booking request: '+det+'. Preferred date: '+$('date').value+'. Name: '+$('name').value.trim()+'. '+($('notes').value.trim()?'Details: '+$('notes').value.trim():'')+(promoOk()?' Promo code: JINGLE BELLS (15% off).':'')+($('soul').checked?' Please add a Soul Seer session.':'');
     setTimeout(()=>{location.href='sms:+15622259516?&body='+encodeURIComponent(body)},300);
     $('okBox').hidden=false;
   });
